@@ -1,0 +1,88 @@
+// Workspace-to-monitor display mapping for Waybar
+// Source of truth: ~/.config/hypr/customworkspaces.conf
+//
+// Physical layout:
+//   [DP-2]      [HDMI-A-1]   → workspaces 6-7  / 3-5
+//   [DP-3]      [eDP-2]      → workspaces 8-9  / 1-2
+//
+// Each monitor's bar shows workspaces numbered 1–N locally (display labels),
+// while the actual Hyprland workspace IDs differ per monitor.
+//
+// ┌──────────────────────────────────────────────────────────────────┐
+// │  Monitor    │  Hyprland IDs  │  Display labels  │  Default WS   │
+// ├──────────────────────────────────────────────────────────────────┤
+// │  eDP-2      │  1, 2          │  1, 2            │  1            │
+// │  HDMI-A-1   │  3, 4, 5       │  1, 2, 3         │  3            │
+// │  DP-2       │  6, 7          │  1, 2            │  6            │
+// │  DP-3       │  8, 9          │  1, 2            │  8            │
+// └──────────────────────────────────────────────────────────────────┘
+//
+// NOTE: Waybar does not support config includes. This file documents
+// the workspace config used in config.jsonc. When updating workspace
+// assignments in customworkspaces.conf, update config.jsonc to match.
+
+{
+  "eDP-2": {
+    "hyprland/workspaces": {
+      "all-outputs": false,
+      "on-click": "activate",
+      "format": "{icon}",
+      "format-icons": {
+        "1": "1", "2": "2",
+        "active": "󱓻",
+        "default": ""
+      },
+      "persistent-workspaces": {
+        "1": ["eDP-2"], "2": ["eDP-2"]
+      }
+    }
+  },
+
+  "HDMI-A-1": {
+    "hyprland/workspaces": {
+      "all-outputs": false,
+      "on-click": "activate",
+      "format": "{icon}",
+      "format-icons": {
+        "3": "1", "4": "2", "5": "3",
+        "active": "󱓻",
+        "default": ""
+      },
+      "persistent-workspaces": {
+        "3": ["HDMI-A-1"], "4": ["HDMI-A-1"], "5": ["HDMI-A-1"]
+      }
+    }
+  },
+
+  "DP-2": {
+    "hyprland/workspaces": {
+      "all-outputs": false,
+      "on-click": "activate",
+      "format": "{icon}",
+      "format-icons": {
+        "6": "1", "7": "2",
+        "active": "󱓻",
+        "default": ""
+      },
+      "persistent-workspaces": {
+        "6": ["DP-2"], "7": ["DP-2"]
+      }
+    }
+  },
+
+  "DP-3": {
+    "hyprland/workspaces": {
+      "all-outputs": false,
+      "on-click": "activate",
+      "format": "{icon}",
+      "format-icons": {
+        "8": "1", "9": "2",
+        "active": "󱓻",
+        "default": ""
+      },
+      "persistent-workspaces": {
+        "8": ["DP-3"], "9": ["DP-3"]
+      }
+    }
+  }
+}
